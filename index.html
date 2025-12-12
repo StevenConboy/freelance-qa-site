@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI & Strategic QA Consulting | Canada</title>
+    <style>
+        :root {
+            --primary: #0f172a;
+            --accent: #3b82f6;
+            --text-light: #f1f5f9;
+            --text-dark: #334155;
+            --bg-light: #ffffff;
+            --bg-offset: #f8fafc;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            line-height: 1.6;
+            color: var(--text-dark);
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--primary);
+            color: var(--text-light);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav .logo {
+            font-weight: 700;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.9)), url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80');
+            background-size: cover;
+            color: var(--text-light);
+            padding: 5rem 2rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            max-width: 800px;
+            margin: 0 auto 2rem auto;
+            color: #cbd5e1;
+        }
+
+        .btn {
+            background-color: var(--accent);
+            color: white;
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            background-color: #2563eb;
+        }
+
+        /* Sections */
+        section {
+            padding: 4rem 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 3rem;
+            color: var(--primary);
+        }
+
+        /* Services Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--bg-light);
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .card h3 {
+            color: var(--accent);
+            margin-top: 0;
+        }
+
+        /* The Premium Difference Section */
+        .premium-banner {
+            background-color: var(--bg-offset);
+            border-left: 5px solid var(--accent);
+        }
+
+        .feature-list li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Contact Form */
+        .contact-form {
+            background: var(--bg-offset);
+            padding: 2rem;
+            border-radius: 8px;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .form-group input, 
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            font-family: inherit;
+        }
+
+        footer {
+            background: var(--primary);
+            color: #94a3b8;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">NextGen QA Consulting</div>
+        <ul>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero">
+        <h1>AI-First Quality Assurance</h1>
+        <p>Specialized testing for Generative AI, RAG Frameworks, and Agentic Systems. <br>Based in Canada. Built for Enterprise.</p>
+        <a href="#contact" class="btn">Discuss Your Project</a>
+    </header>
+
+    <section id="why-premium">
+        <h2 class="section-title">The Premium Advantage</h2>
+        <div class="card premium-banner">
+            <p><strong>Why choose a Canada-based QA Partner?</strong></p>
+            <p>In the era of AI, nuance is everything. I offer high-touch, premium QA services distinguished by:</p>
+            <ul class="feature-list">
+                <li><strong>North American Alignment:</strong> Real-time collaboration in your time zone. No communication delays.</li>
+                <li><strong>Complex Reasoning:</strong> I don't just run scripts; I design strategies for non-deterministic AI behaviors.</li>
+                <li><strong>Data Security & Ethics:</strong> Strict adherence to North American data privacy standards and ethical AI testing.</li>
+                <li><strong>High-Context Communication:</strong> Seamless integration with your engineering and product stakeholders.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="services">
+        <h2 class="section-title">Specialized Services</h2>
+        
+        <div class="grid">
+            <div class="card">
+                <h3>01. AI Answer Quality Metrics</h3>
+                <p>Testing Large Language Models (LLMs) requires more than pass/fail metrics. I implement:</p>
+                <ul>
+                    <li>Answer quality scoring and benchmarking.</li>
+                    <li>"LLM as a Judge" automated frameworks.</li>
+                    <li>RAG (Retrieval-Augmented Generation) verification.</li>
+                    <li>Hallucination detection strategies.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>02. Testing Agentic Systems</h3>
+                <p>Ensuring your AI agents act reliably within complex environments.</p>
+                <ul>
+                    <li>LangGraph and multi-step reasoning validation.</li>
+                    <li>Tool usage and registration testing.</li>
+                    <li>Integration testing for autonomous agents.</li>
+                    <li>Root cause analysis for non-deterministic failures.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>03. Strategic QA & Automation</h3>
+                <p>Foundational excellence backed by 15+ years of experience.</p>
+                <ul>
+                    <li>Comprehensive Test Strategy & Planning.</li>
+                    <li>E2E Automation (Playwright, Jmeter, Loadrunner).</li>
+                    <li>Performance & Load Testing.</li>
+                    <li>API & Integration Testing.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" style="background-color: var(--bg-offset); width: 100%; max-width: 100%;">
+        <div style="max-width: 1000px; margin: 0 auto;">
+            <h2 class="section-title">About Your Consultant</h2>
+            <div style="display: flex; gap: 2rem; flex-wrap: wrap; align-items: center;">
+                <div style="flex: 2;">
+                    <p>Based in Waterloo, Ontario, Canada, I bring over 15 years of technical expertise and QA leadership.</p>
+                    <p>My background is diverse, offering a unique QA perspective developed across:</p>
+                    <ul>
+                        <li>International Scientific Collaboration: Experience performing quality assurance and commissioning systems for large-scale projects.</li>
+                        <li>Established Companies: Deep experience leading initiatives and influencing decisions within large, established organizations.</li>
+                        <li>Startups & Agile Teams: Proven ability to build testing strategies and automation from the ground up for fast-moving projects.</li>
+                    </ul>
+                    <p>I combine the scientific rigour of a Physics background with modern tooling (Playwright, Python, LangChain) to deliver reliable, high-performance software, specifically focusing on the intersection of AI and Quality.</p>
+                </div>
+                <div style="flex: 1; background: white; padding: 1.5rem; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                    <h4>Credentials Snapshot:</h4>
+                    <ul style="padding-left: 1.2rem; font-size: 0.9rem;">
+                        <li>M.Sc. Physics (UBC)</li>
+                        <li>15+ Years QA Leadership</li>
+                        <li>Certified: GenAI for Business (UofT Rotman)</li>
+                        <li>Expertise: AWS Bedrock, Gemini, RAG frameworks</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2 class="section-title">Start Your Project</h2>
+        <div class="contact-form">
+            <p style="text-align: center; margin-bottom: 2rem;">
+                Tell me about your project requirements. Your details are sent securely and directly to me.
+            </p>
+            
+            <form action="https://formspree.io/f/mvgedlka" method="POST">
+                <div class="grid">
+                    <div class="form-group">
+                        <label for="name">Name / Company</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="service-type">Service Required</label>
+                    <select id="service-type" name="service-type">
+                        <option value="ai-metrics">AI Answer Quality Metrics</option>
+                        <option value="agent-testing">Agentic System Testing</option>
+                        <option value="strategy">Test Strategy & Planning</option>
+                        <option value="automation">Test Automation</option>
+                        <option value="other">Other / General Inquiry</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="details">Project Details</label>
+                    <textarea id="details" name="details" rows="5" placeholder="Please describe your architecture (e.g., RAG, LangChain) and your current testing challenges..."></textarea>
+                </div>
+
+                <button type="submit" class="btn" style="width: 100%;">Send Inquiry</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 NextGen QA Consulting. Waterloo, Ontario, Canada.</p>
+    </footer>
+
+</body>
+</html>
