@@ -47,6 +47,24 @@
             list-style: none;
             display: flex;
             gap: 20px;
+            align-items: center;
+        }
+
+        /* Language Toggle Button */
+        .lang-btn {
+            background: transparent;
+            border: 1px solid var(--accent);
+            color: var(--text-light);
+            padding: 5px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .lang-btn:hover {
+            background: var(--accent);
+            color: white;
         }
 
         /* Hero Section */
@@ -81,6 +99,7 @@
             border: none;
             cursor: pointer;
             font-size: 1rem;
+            display: inline-block;
         }
 
         .btn:hover {
@@ -166,10 +185,32 @@
             margin-top: 4rem;
         }
 
+        /* LANGUAGE SWITCHING LOGIC */
+        
+        /* Default: Hide Spanish */
+        [lang="es"] {
+            display: none;
+        }
+
+        /* Spanish Mode: Hide English */
+        body.es-mode [lang="en"] {
+            display: none;
+        }
+
+        /* Spanish Mode: Show Spanish (Block for divs, Inline for spans) */
+        body.es-mode div[lang="es"] {
+            display: block;
+        }
+        body.es-mode span[lang="es"] {
+            display: inline;
+        }
+
         /* Responsive */
         @media (max-width: 768px) {
             .hero h1 { font-size: 2rem; }
             .grid { grid-template-columns: 1fr; }
+            nav ul { gap: 10px; }
+            .lang-btn { padding: 4px 8px; font-size: 0.8rem; }
         }
     </style>
 </head>
@@ -178,87 +219,183 @@
     <nav>
         <div class="logo">NextGen QA Consulting</div>
         <ul>
-            <li><a href="#services">Services</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#contact">Contact</a></li>
+            <li><a href="#services"><span lang="en">Services</span><span lang="es">Servicios</span></a></li>
+            <li><a href="#about"><span lang="en">About</span><span lang="es">Perfil</span></a></li>
+            <li><a href="#contact"><span lang="en">Contact</span><span lang="es">Contacto</span></a></li>
+            <li>
+                <button class="lang-btn" onclick="toggleLanguage()">
+                    <span lang="en">Espa&ntilde;ol</span>
+                    <span lang="es">English</span>
+                </button>
+            </li>
         </ul>
     </nav>
 
     <header class="hero">
-        <h1>AI-First Quality Assurance</h1>
-        <p>Specialized testing for Generative AI, RAG Frameworks, and Agentic Systems. <br>Based in Canada. Built for Enterprise.</p>
-        <a href="#contact" class="btn">Discuss Your Project</a>
+        <div lang="en">
+            <h1>AI-First Quality Assurance</h1>
+            <p>Specialized testing for Generative AI, RAG Frameworks, and Agentic Systems. <br>Based in Canada. Built for Enterprise.</p>
+            <a href="#contact" class="btn">Discuss Your Project</a>
+        </div>
+        
+        <div lang="es">
+            <h1>Aseguramiento de Calidad con IA</h1>
+            <p>Pruebas especializadas para IA Generativa, Frameworks RAG y Sistemas Ag&eacute;nticos. <br>Sede en Canad&aacute;. Nivel Empresarial.</p>
+            <a href="#contact" class="btn">Discutir su Proyecto</a>
+        </div>
     </header>
 
     <section id="why-premium">
-        <h2 class="section-title">The Premium Advantage</h2>
+        <h2 class="section-title">
+            <span lang="en">The Premium Advantage</span>
+            <span lang="es">La Ventaja Premium</span>
+        </h2>
+        
         <div class="card premium-banner">
-            <p><strong>Why choose a Canada-based QA Partner?</strong></p>
-            <p>In the era of AI, nuance is everything. I offer high-touch, premium QA services distinguished by:</p>
-            <ul class="feature-list">
-                <li><strong>North American Alignment:</strong> Real-time collaboration in your time zone. No communication delays.</li>
-                <li><strong>Complex Reasoning:</strong> I don't just run scripts; I design strategies for non-deterministic AI behaviors.</li>
-                <li><strong>Data Security & Ethics:</strong> Strict adherence to North American data privacy standards and ethical AI testing.</li>
-                <li><strong>High-Context Communication:</strong> Seamless integration with your engineering and product stakeholders.</li>
-            </ul>
+            <div lang="en">
+                <p><strong>Why choose a Canada-based QA Partner?</strong></p>
+                <p>In the era of AI, nuance is everything. I offer high-touch, premium QA services distinguished by:</p>
+                <ul class="feature-list">
+                    <li><strong>North American Alignment:</strong> Real-time collaboration in your time zone. No communication delays.</li>
+                    <li><strong>Complex Reasoning:</strong> I don't just run scripts; I design strategies for non-deterministic AI behaviors.</li>
+                    <li><strong>Data Security & Ethics:</strong> Strict adherence to North American data privacy standards and ethical AI testing.</li>
+                    <li><strong>High-Context Communication:</strong> Seamless integration with your engineering and product stakeholders.</li>
+                </ul>
+            </div>
+
+            <div lang="es">
+                <p><strong>&iquest;Por qu&eacute; elegir un socio de QA canadiense?</strong></p>
+                <p>En la era de la IA, los matices lo son todo. Ofrezco servicios de QA premium y personalizados que se distinguen por:</p>
+                <ul class="feature-list">
+                    <li><strong>Alineaci&oacute;n Norteamericana:</strong> Colaboraci&oacute;n en tiempo real en su zona horaria, con los est&aacute;ndares de calidad de Canad&aacute;.</li>
+                    <li><strong>Experiencia en Am&eacute;rica Latina:</strong> Aunque nuestra base es Canad&aacute;, contamos con amplia experiencia t&eacute;cnica en proyectos cient&iacute;ficos en Chile (ALMA) y colaboraciones internacionales.</li>
+                    <li><strong>Seguridad de Datos y &Eacute;tica:</strong> Estricto cumplimiento de los est&aacute;ndares de privacidad de datos norteamericanos.</li>
+                    <li><strong>Comunicaci&oacute;n de Alto Contexto:</strong> Integraci&oacute;n fluida con sus equipos de ingenier&iacute;a y producto.</li>
+                </ul>
+            </div>
         </div>
     </section>
 
     <section id="services">
-        <h2 class="section-title">Specialized Services</h2>
+        <h2 class="section-title">
+            <span lang="en">Specialized Services</span>
+            <span lang="es">Servicios Especializados</span>
+        </h2>
         
         <div class="grid">
             <div class="card">
-                <h3>01. AI Answer Quality Metrics</h3>
-                <p>Testing Large Language Models (LLMs) requires more than pass/fail metrics. I implement:</p>
-                <ul>
-                    <li>Answer quality scoring and benchmarking.</li>
-                    <li>"LLM as a Judge" automated frameworks.</li>
-                    <li>RAG (Retrieval-Augmented Generation) verification.</li>
-                    <li>Hallucination detection strategies.</li>
-                </ul>
+                <h3>
+                    <span lang="en">01. AI Answer Quality Metrics</span>
+                    <span lang="es">01. M&eacute;tricas de Calidad para IA</span>
+                </h3>
+                <div lang="en">
+                    <p>Testing Large Language Models (LLMs) requires more than pass/fail metrics. I implement:</p>
+                    <ul>
+                        <li>Answer quality scoring and benchmarking.</li>
+                        <li>"LLM as a Judge" automated frameworks.</li>
+                        <li>RAG (Retrieval-Augmented Generation) verification.</li>
+                        <li>Hallucination detection strategies.</li>
+                    </ul>
+                </div>
+                <div lang="es">
+                    <p>Probar modelos de lenguaje (LLMs) requiere m&aacute;s que m&eacute;tricas de aprobaci&oacute;n/fallo. Implemento:</p>
+                    <ul>
+                        <li>Puntuaci&oacute;n y benchmarking de calidad de respuestas.</li>
+                        <li>Frameworks automatizados de "LLM como Juez".</li>
+                        <li>Verificaci&oacute;n de sistemas RAG (Generaci&oacute;n Aumentada por Recuperaci&oacute;n).</li>
+                        <li>Estrategias de detecci&oacute;n de alucinaciones.</li>
+                    </ul>
+                </div>
             </div>
 
             <div class="card">
-                <h3>02. Testing Agentic Systems</h3>
-                <p>Ensuring your AI agents act reliably within complex environments.</p>
-                <ul>
-                    <li>LangGraph and multi-step reasoning validation.</li>
-                    <li>Tool usage and registration testing.</li>
-                    <li>Integration testing for autonomous agents.</li>
-                    <li>Root cause analysis for non-deterministic failures.</li>
-                </ul>
+                <h3>
+                    <span lang="en">02. Testing Agentic Systems</span>
+                    <span lang="es">02. Pruebas de Sistemas de Agentes</span>
+                </h3>
+                <div lang="en">
+                    <p>Ensuring your AI agents act reliably within complex environments.</p>
+                    <ul>
+                        <li>LangGraph and multi-step reasoning validation.</li>
+                        <li>Tool usage and registration testing.</li>
+                        <li>Integration testing for autonomous agents.</li>
+                        <li>Root cause analysis for non-deterministic failures.</li>
+                    </ul>
+                </div>
+                <div lang="es">
+                    <p>Asegurando que sus agentes de IA act&uacute;en de manera confiable en entornos complejos.</p>
+                    <ul>
+                        <li>Validaci&oacute;n de LangGraph y razonamiento de m&uacute;ltiples pasos.</li>
+                        <li>Pruebas de uso y registro de herramientas.</li>
+                        <li>Pruebas de integraci&oacute;n para agentes aut&oacute;nomos.</li>
+                        <li>An&aacute;lisis de causa ra&iacute;z para fallos no deterministas.</li>
+                    </ul>
+                </div>
             </div>
 
             <div class="card">
-                <h3>03. Strategic QA & Automation</h3>
-                <p>Foundational excellence backed by 15+ years of experience.</p>
-                <ul>
-                    <li>Comprehensive Test Strategy & Planning.</li>
-                    <li>E2E Automation (Playwright, Jmeter, Loadrunner).</li>
-                    <li>Performance & Load Testing.</li>
-                    <li>API & Integration Testing.</li>
-                </ul>
+                <h3>
+                    <span lang="en">03. Strategic QA & Automation</span>
+                    <span lang="es">03. QA Estrat&eacute;gico y Automatizaci&oacute;n</span>
+                </h3>
+                <div lang="en">
+                    <p>Foundational excellence backed by 15+ years of experience.</p>
+                    <ul>
+                        <li>Comprehensive Test Strategy & Planning.</li>
+                        <li>E2E Automation (Playwright, Jmeter, Loadrunner).</li>
+                        <li>Performance & Load Testing.</li>
+                        <li>API & Integration Testing.</li>
+                    </ul>
+                </div>
+                <div lang="es">
+                    <p>Excelencia fundamental respaldada por m&aacute;s de 15 a&ntilde;os de experiencia.</p>
+                    <ul>
+                        <li>Estrategia integral y planificaci&oacute;n de pruebas.</li>
+                        <li>Automatizaci&oacute;n E2E (Playwright, Jmeter, Loadrunner).</li>
+                        <li>Pruebas de rendimiento y carga.</li>
+                        <li>Pruebas de API e integraci&oacute;n.</li>
+                    </ul>
+                </div>
             </div>
         </div>
     </section>
 
     <section id="about" style="background-color: var(--bg-offset); width: 100%; max-width: 100%;">
         <div style="max-width: 1000px; margin: 0 auto;">
-            <h2 class="section-title">About Your Consultant</h2>
+            <h2 class="section-title">
+                <span lang="en">About Your Consultant</span>
+                <span lang="es">Sobre su Consultor</span>
+            </h2>
             <div style="display: flex; gap: 2rem; flex-wrap: wrap; align-items: center;">
                 <div style="flex: 2;">
-                    <p>Based in Waterloo, Ontario, Canada, I bring over 15 years of technical expertise and QA leadership.</p>
-                    <p>My background is diverse, offering a unique QA perspective developed across:</p>
-                    <ul>
-                        <li>International Scientific Collaboration: Experience performing quality assurance and commissioning systems for large-scale projects.</li>
-                        <li>Established Companies: Deep experience leading initiatives and influencing decisions within large, established organizations.</li>
-                        <li>Startups & Agile Teams: Proven ability to build testing strategies and automation from the ground up for fast-moving projects.</li>
-                    </ul>
-                    <p>I combine the scientific rigour of a Physics background with modern tooling (Playwright, Python, LangChain) to deliver reliable, high-performance software, specifically focusing on the intersection of AI and Quality.</p>
+                    <div lang="en">
+                        <p>Based in Waterloo, Ontario, Canada, I bring over 15 years of technical expertise and QA leadership.</p>
+                        <p>My background is intentionally diverse, offering a unique QA perspective developed across:</p>
+                        <ul>
+                            <li>International Scientific Collaboration: Experience performing quality assurance and commissioning systems for large-scale, international projects (e.g., in Chile and Japan).</li>
+                            <li>Established Companies: Deep experience leading initiatives and influencing decisions within large, established organizations.</li>
+                            <li>Startups & Agile Teams: Proven ability to build testing strategies and automation from the ground up for fast-moving projects.</li>
+                        </ul>
+                        <p>I combine the scientific rigour of a Physics background with modern tooling (Playwright, Python, LangChain) to deliver reliable, high-performance software, specifically focusing on the intersection of AI and Quality.</p>
+                    </div>
+                    
+                    <div lang="es">
+                        <p>Con sede en Waterloo, Ontario, Canad&aacute;, aporto m&aacute;s de 15 a&ntilde;os de experiencia t&eacute;cnica y liderazgo en QA.</p>
+                        <p>Mi trayectoria es intencionalmente diversa, ofreciendo una perspectiva &uacute;nica desarrollada a trav&eacute;s de:</p>
+                        <ul>
+                            <li><strong>Colaboraci&oacute;n Cient&iacute;fica Internacional:</strong> Experiencia realizando aseguramiento de calidad y puesta en marcha de sistemas para proyectos internacionales a gran escala en Chile (Observatorio ALMA) y Jap&oacute;n. Entendemos la cultura de trabajo en LATAM.</li>
+                            <li><strong>Empresas Consolidadas:</strong> Amplia experiencia liderando iniciativas y guiando decisiones en grandes organizaciones establecidas.</li>
+                            <li><strong>Startups y Equipos &Aacute;giles:</strong> Capacidad demostrada para construir estrategias de prueba y automatizaci&oacute;n desde cero.</li>
+                        </ul>
+                        <p>Combino el rigor cient&iacute;fico de mi formaci&oacute;n en F&iacute;sica con herramientas modernas (Playwright, Python, LangChain) para entregar software confiable, enfocado espec&iacute;ficamente en la intersecci&oacute;n de IA y Calidad.</p>
+                    </div>
                 </div>
+                
                 <div style="flex: 1; background: white; padding: 1.5rem; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
-                    <h4>Credentials Snapshot:</h4>
+                    <h4>
+                        <span lang="en">Credentials Snapshot:</span>
+                        <span lang="es">Credenciales:</span>
+                    </h4>
                     <ul style="padding-left: 1.2rem; font-size: 0.9rem;">
                         <li>M.Sc. Physics (UBC)</li>
                         <li>15+ Years QA Leadership</li>
@@ -271,26 +408,39 @@
     </section>
 
     <section id="contact">
-        <h2 class="section-title">Start Your Project</h2>
+        <h2 class="section-title">
+            <span lang="en">Start Your Project</span>
+            <span lang="es">Comience su Proyecto</span>
+        </h2>
         <div class="contact-form">
             <p style="text-align: center; margin-bottom: 2rem;">
-                Tell me about your project requirements. Your details are sent securely and directly to me.
+                <span lang="en">Tell me about your project requirements. Your details are sent securely and directly to me.</span>
+                <span lang="es">Cu&eacute;nteme sobre los requisitos de su proyecto. Sus detalles se env&iacute;an de forma segura y directa a m&iacute;.</span>
             </p>
             
             <form action="https://formspree.io/f/mvgedlka" method="POST">
                 <div class="grid">
                     <div class="form-group">
-                        <label for="name">Name / Company</label>
+                        <label for="name">
+                            <span lang="en">Name / Company</span>
+                            <span lang="es">Nombre / Empresa</span>
+                        </label>
                         <input type="text" id="name" name="name" required>
                     </div>
                     <div class="form-group">
-                        <label for="email">Email Address</label>
+                        <label for="email">
+                            <span lang="en">Email Address</span>
+                            <span lang="es">Correo Electr&oacute;nico</span>
+                        </label>
                         <input type="email" id="email" name="email" required>
                     </div>
                 </div>
 
                 <div class="form-group">
-                    <label for="service-type">Service Required</label>
+                    <label for="service-type">
+                        <span lang="en">Service Required</span>
+                        <span lang="es">Servicio Requerido</span>
+                    </label>
                     <select id="service-type" name="service-type">
                         <option value="ai-metrics">AI Answer Quality Metrics</option>
                         <option value="agent-testing">Agentic System Testing</option>
@@ -301,11 +451,17 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="details">Project Details</label>
+                    <label for="details">
+                        <span lang="en">Project Details</span>
+                        <span lang="es">Detalles del Proyecto</span>
+                    </label>
                     <textarea id="details" name="details" rows="5" placeholder="Please describe your architecture (e.g., RAG, LangChain) and your current testing challenges..."></textarea>
                 </div>
 
-                <button type="submit" class="btn" style="width: 100%;">Send Inquiry</button>
+                <button type="submit" class="btn" style="width: 100%;">
+                    <span lang="en">Send Inquiry</span>
+                    <span lang="es">Enviar Consulta</span>
+                </button>
             </form>
         </div>
     </section>
@@ -313,6 +469,12 @@
     <footer>
         <p>&copy; 2025 NextGen QA Consulting. Waterloo, Ontario, Canada.</p>
     </footer>
+
+    <script>
+        function toggleLanguage() {
+            document.body.classList.toggle('es-mode');
+        }
+    </script>
 
 </body>
 </html>
